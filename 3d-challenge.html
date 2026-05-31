@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My 3D Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a2e;
+            color: white;
+        }
+
+        /* navbar */
+        nav {
+            background-color: #16213e;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e94560;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: #a8a8b3;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: white;
+        }
+
+        /* hero section with the 3d object */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 60px;
+        }
+
+        .hero-left {
+            width: 40%;
+            padding-left: 60px;
+        }
+
+        .hero-left h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero-left h1 span {
+            color: #e94560;
+        }
+
+        .hero-left p {
+            color: #a8a8b3;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .hero-left button {
+            background-color: #e94560;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .hero-left button:hover {
+            background-color: #c73652;
+        }
+
+        .hero-right {
+            width: 60%;
+            height: 80vh;
+        }
+
+        #threeCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* about section */
+        .about {
+            padding: 80px 60px;
+            background-color: #16213e;
+        }
+
+        .about h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: #e94560;
+        }
+
+        .about p {
+            color: #a8a8b3;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 700px;
+        }
+
+        /* cards section */
+        .cards {
+            padding: 80px 60px;
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background-color: #16213e;
+            border-radius: 10px;
+            padding: 30px;
+            width: 280px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #e94560;
+        }
+
+        .card p {
+            color: #a8a8b3;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* footer */
+        footer {
+            background-color: #0f3460;
+            padding: 30px;
+            text-align: center;
+            color: #a8a8b3;
+            font-size: 13px;
+        }
+
+        /* scroll hint */
+        .scroll-hint {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #a8a8b3;
+            font-size: 12px;
+            animation: fadeInOut 2s ease-in-out infinite;
+            z-index: 50;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- navbar -->
+    <nav>
+        <div class="logo">3D World</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+        </ul>
+    </nav>
+
+    <!-- hero with 3d canvas -->
+    <section class="hero" id="home">
+        <div class="hero-left">
+            <h1>Welcome to my <span>3D</span> page</h1>
+            <p>This is a simple webpage with a 3D object built using Three.js. You can scroll to rotate it or hover over it to make it react. Try it out!</p>
+            <button id="colorBtn">Change Color</button>
+        </div>
+        <div class="hero-right">
+            <canvas id="threeCanvas"></canvas>
+        </div>
+    </section>
+
+    <!-- about section -->
+    <section class="about" id="about">
+        <h2>About This Project</h2>
+        <p>I made this page as a challenge to learn how to put a 3D object on a webpage. I used Three.js which is a JavaScript library for 3D graphics. The shape you see above is a torus knot with some basic lighting and materials applied to it. It rotates automatically but you can also scroll to spin it faster or hover to change it.</p>
+    </section>
+
+    <!-- cards -->
+    <section class="cards" id="features">
+        <div class="card">
+            <h3>Three.js</h3>
+            <p>Used the Three.js library to create and render a 3D shape directly in the browser using WebGL.</p>
+        </div>
+        <div class="card">
+            <h3>Lighting</h3>
+            <p>Added a point light and ambient light to give the shape depth and make it look more realistic.</p>
+        </div>
+        <div class="card">
+            <h3>Interaction</h3>
+            <p>Scroll the page to rotate the object. Click the button to change its color randomly.</p>
+        </div>
+    </section>
+
+    <!-- footer -->
+    <footer>
+        <p>Made for the 3D Challenge - 2026</p>
+    </footer>
+
+    <div class="scroll-hint">Scroll to rotate the 3D object</div>
+
+    <!-- three.js from cdn -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        // setting up the scene
+        var scene = new THREE.Scene();
+        var canvas = document.getElementById("threeCanvas");
+
+        var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+
+        // camera
+        var camera = new THREE.PerspectiveCamera(50, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+        camera.position.z = 5;
+
+        // the 3d shape - torus knot because it looks cool
+        var geometry = new THREE.TorusKnotGeometry(1.2, 0.4, 100, 16);
+        var material = new THREE.MeshStandardMaterial({
+            color: 0xe94560,
+            roughness: 0.3,
+            metalness: 0.7
+        });
+        var torusKnot = new THREE.Mesh(geometry, material);
+        scene.add(torusKnot);
+
+        // lighting
+        var ambientLight = new THREE.AmbientLight(0x404040, 1.5);
+        scene.add(ambientLight);
+
+        var pointLight = new THREE.PointLight(0xffffff, 1.5, 100);
+        pointLight.position.set(5, 5, 5);
+        scene.add(pointLight);
+
+        // second light from the other side so its not all dark
+        var pointLight2 = new THREE.PointLight(0x4488ff, 0.8, 100);
+        pointLight2.position.set(-5, -3, 3);
+        scene.add(pointLight2);
+
+        // scroll rotation
+        var scrollAmount = 0;
+        window.addEventListener("scroll", function() {
+            scrollAmount = window.scrollY * 0.003;
+        });
+
+        // mouse hover effect
+        var mouseX = 0;
+        var mouseY = 0;
+        canvas.addEventListener("mousemove", function(e) {
+            // get mouse position relative to canvas
+            var rect = canvas.getBoundingClientRect();
+            mouseX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            mouseY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        });
+
+        // change color button
+        var colors = [0xe94560, 0x00b4d8, 0x06d6a0, 0xffd166, 0xef476f, 0x118ab2, 0x9b5de5];
+        var currentColor = 0;
+
+        document.getElementById("colorBtn").addEventListener("click", function() {
+            currentColor = currentColor + 1;
+            if (currentColor >= colors.length) {
+                currentColor = 0;
+            }
+            material.color.setHex(colors[currentColor]);
+        });
+
+        // animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // auto rotation
+            torusKnot.rotation.x += 0.008;
+            torusKnot.rotation.y += 0.012;
+
+            // add scroll rotation on top
+            torusKnot.rotation.y += scrollAmount * 0.01;
+
+            // mouse tilt effect (subtle)
+            torusKnot.rotation.z = mouseY * 0.3;
+            torusKnot.position.x = mouseX * 0.5;
+            torusKnot.position.y = -mouseY * 0.5;
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        // handle window resize
+        window.addEventListener("resize", function() {
+            var width = canvas.clientWidth;
+            var height = canvas.clientHeight;
+            renderer.setSize(width, height);
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+        });
+
+        // hide scroll hint after scrolling
+        window.addEventListener("scroll", function() {
+            var hint = document.querySelector(".scroll-hint");
+            if (window.scrollY > 100) {
+                hint.style.display = "none";
+            } else {
+                hint.style.display = "block";
+            }
+        });
+    </script>
+
+</body>
+</html>
